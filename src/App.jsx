@@ -20,9 +20,11 @@ function App() {
   setWeather(null);
 
   try {
-    const geoResponse = await fetch(
-      `https://geocoding-api.open-meteo.com/v1/search?name=${city}&count=1&language=ru&format=json`
-    );
+    const geoResponse = await fetch(`https://api.weather.yandex.ru/v2/forecast?lat=${lat}&lon=${lon}`, {
+  headers: {
+    'X-Yandex-Weather-Key': '29c39dce-ef9e-4745-89d1-0d770dad96a7'
+  }
+})
     
     if (!geoResponse.ok) {
       throw new Error('Ошибка геокодирования');
